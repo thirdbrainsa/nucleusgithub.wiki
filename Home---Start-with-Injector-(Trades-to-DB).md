@@ -21,3 +21,5 @@ The OrderSender.MQ4 send the orders which are running to the Database using this
 It's a very simple script in MQL which only do a loop to fetch all the trades running and inserting or updating the DB with it.
 
 Then the next key script is receive-order.mql.php on the server side which will take the data and insert them in the DB and also , we will see, make a more complex operation checking if an user have the strategy <strategy> in his portofolio
+
+The script receive-order-mql.php take the variable sent in GET method from the script in Metatrader 4 and insert them into the DB (tradedb) and check if there is this couple strategy/instrument inside a portfolio of a client. If it's the case, the "order" to send the signal to the trading account of the client is sent : the "order" is a registration in journal_php of the order to be sent.
