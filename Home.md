@@ -13,3 +13,11 @@ The injector is the part of the script which will :
  - Check the portfolio of the users done thanks to the /newihm part and send the signals to "journal" in the DB for each users. The journal will be taken by a cron to be sent to the customer's trading account.
 
 You will a lot of fragility of the system and we will discuss of that why we made this choices. To discuss the fragility of the system. just come to the meetup we will organize around this apps.
+
+The OrderSender.MQ4 send the orders which are running to the Database using this call :
+
+> http://localhost/nucleusgithub/injectordb/receive-order-mql.php?cmd=0&instrument=EURUSD&takeprofit=0&stoploss=0&swap=0&openprice=1.13872&timeopen=2016.05.10 19:05:40&profit=-3.9&vpoint=1e-005&digit=5&spread=11&strategy=wolverine
+
+It's a very simple script in MQL which only do a loop to fetch all the trades running and inserting or updating the DB with it.
+
+Then the next key script is receive-order.mql.php on the server side which will take the data and insert them in the DB and also , we will see, make a more complex operation checking if an user have the strategy <strategy> in his portofolio
