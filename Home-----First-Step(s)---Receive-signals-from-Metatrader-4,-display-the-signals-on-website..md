@@ -50,8 +50,11 @@ http://www.babypips.com/school/undergraduate/junior-year/how-to-use-metatrader4/
 
 Becarefull to open right to Metatrader 4 to send the signals to this settings (in local) (for example, you need to adapt the path to your real path)
 
-><your path>/injectordb/receive-order-mql.php
-<your path>/injectordb/receive-history-mql.php<
+
+>your path/injectordb/receive-order-mql.php
+>your path/injectordb/receive-history-mql.php<
+
+If you install XAMPP it would be http://localhost/nucleusgithub/injectordb/receive-order-mql.php
 
 You have help here :
 http://www.metatrader4.com/en/trading-platform/help/setup/setup_experts
