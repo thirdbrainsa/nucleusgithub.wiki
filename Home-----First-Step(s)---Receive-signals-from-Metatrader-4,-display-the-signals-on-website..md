@@ -27,11 +27,42 @@ How Nucleus is working ? How the code is working ? What could be upgraded ? ect.
 <h1> General philosophy of the code </h1>
 Even if i am a great fan of OOP, majority of the script are in classic procedural to be faster. A large part of the code could be re-code in OOP if needed but the goal is to have a basis to start learning algorithm as you know this is project is fully linked with our coaching method. Then it's a real framework running for real with a real company behind with a lot of money playing with but developed as simple as we can to allow beginners to enter in the dance. We will during the month of may 2016 release step by step all the software then don't be afraid to have incomplete part from now until the end of june 2016 when all code will be there.
 
+<h2> What you need to start </h2>
+
+You need to start a LAMPP Stack (Php / Mysql ). We advice in local with windows XAMPP
+https://www.apachefriends.org/index.html
+
+And you need also Metatrader 4 (under Window only sorry or under wine for linux - you need then to emulate window to let it turn - it's not a big deal for info). (For linux : https://www.finfx.fi/en/installing-metatrader-4-ubuntu-linux)
+
+When you have Metatrader 4 + the LAMPP Stack. Take one of the SQL in /database/sql in create the DB linked with.
+
+<h2> Metatrader 4 : installation </h2>
 We start with basis. First, you need to be aware of :
 
-- What is metatrader. It's a trading software very popular. Just look how to use the MQ4 with it. This script in the metatrader folder /mql , on *.mq4 will send orders and history to the databases. It's a very brutal script which is really sending "ALL" to the DB without thinking a lot to what we do : the sort will be done on the server side as with lighttpd/php in fast cgi, you can absorb a lot without any problem then we deported the load problem to the DB server on this case to not loose any signals.
+What is metatrader. It's a trading software very popular. Just look how to use the MQ4 with it. This script in the metatrader folder /mql , on *.mq4 will send orders and history to the databases. 
 
-<h2> Manage the Injector </h2>
+It's a very brutal script which is really sending "ALL" to the DB without thinking a lot to what we do : the sort will be done on the server side as with lighttpd/php in fast cgi, you can absorb a lot without any problem then we deported the load problem to the DB server on this case to not loose any signals.
+
+You need to install the 2 EA to one metatrader: OrderSender.mq4 and HistorySender.mq4 and compile them with Metatrader Editor. You can take the metatrader of the broker you want. Just search "Metatrader 4 download" in google.
+
+Check after how to install Metatrader and the EA :
+http://www.babypips.com/school/undergraduate/junior-year/how-to-use-metatrader4/mt4-basics-how-to-install-ea.html
+
+Becarefull to open right to Metatrader 4 to send the signals to this settings (in local) (for example, you need to adapt the path to your real path)
+
+><your path>/injectordb/receive-order-mql.php
+><your path>/injectordb/receive-history-mql.php
+
+You have help here :
+http://www.metatrader4.com/en/trading-platform/help/setup/setup_experts
+
+<h2> Manage the Injector & The display </h2>
+
+If you attach right the 2 EA to the Metatrader 4, you have nothing to do more except change the config.php in /injectordb/ with your connection's data and in /newihm/
+
+Point your browser to /newihm/ and that's all ! it is working : just open and close position on the Metatrader 4 's side. You need to see left and right part of the financial dashboard changed.
+
+To go more in detail (but not need to start)
 
 The injector is the part of the script which will :
 
@@ -49,3 +80,7 @@ It's a very simple script in MQL which only do a loop to fetch all the trades ru
 Then the next key script is receive-order.mql.php on the server side which will take the data and insert them in the DB and also , we will see, make a more complex operation checking if an user have the strategy <strategy> in his portofolio
 
 The script receive-order-mql.php take the variable sent in GET method from the script in Metatrader 4 and insert them into the DB (tradedb) and check if there is this couple strategy/instrument inside a portfolio of a client. If it's the case, the "order" to send the signal to the trading account of the client is sent : the "order" is a registration in journal_php of the order to be sent.
+
+Take the SQL with data in the repository, create a database called "mirror" (would be then faster), put the right settings in config.php in /newhim
+
+
