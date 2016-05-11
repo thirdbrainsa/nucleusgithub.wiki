@@ -1,4 +1,5 @@
-<h1> What is Nucleus ? </h1>
+<h1> Start with Nucleus </h1>
+<h2> What is Nucleus ? </h2>
 The project released is "Nucleus". It's a 6 years project managed by ThirdBrain SA and now by Duviver Inc for the open source aspect.
 
 Nucleus is a financial robo-advisor which buy and sell automatically a lot of financial instrument directly inside your trading account (which is like a classic bank account) respecting your financial goals.
@@ -24,7 +25,7 @@ https://www.thirdbrainfx.com/registration/register.php
 
 How Nucleus is working ? How the code is working ? What could be upgraded ? ect...is the project here linked to the Duvivier Inc. Coaching Method.
 
-<h1> General philosophy of the code </h1>
+<h2> General philosophy of the code </h2>
 Even if i am a great fan of OOP, majority of the script are in classic procedural to be faster. A large part of the code could be re-code in OOP if needed but the goal is to have a basis to start learning algorithm as you know this is project is fully linked with our coaching method. Then it's a real framework running for real with a real company behind with a lot of money playing with but developed as simple as we can to allow beginners to enter in the dance. We will during the month of may 2016 release step by step all the software then don't be afraid to have incomplete part from now until the end of june 2016 when all code will be there.
 
 <h2> What you need to start </h2>
